@@ -393,7 +393,10 @@ body::before {
   color: var(--ink-mute);
   opacity: 0;
   animation: fade-up 1s ease 1.4s forwards;
+  /* Full-width strip overlaps the CTA row; let clicks through its empty middle. */
+  pointer-events: none;
 }
+.hero__meta > * { pointer-events: auto; }
 .hero__meta .verse {
   font-family: var(--serif);
   font-style: italic;
