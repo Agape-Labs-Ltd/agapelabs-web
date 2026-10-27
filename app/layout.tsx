@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://agapelabs.co.uk"),
   title: "Agape Labs — Tools for the Church, made with love",
   description: "A small studio building thoughtful, reverent technology for believers worldwide. Spreading God's love through tech.",
   keywords: ["Agape Labs", "Christian tech", "tech with purpose", "love through technology"],

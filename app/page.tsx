@@ -457,8 +457,7 @@ export default function Home() {
           </h2>
           <p className="contact__sub">
             Whether you&apos;re a pastor, a developer, a designer, a curious sceptic, or a saint with a
-            whisper of an idea — we&apos;d love to hear from you. Leave your email and we&apos;ll be in
-            touch.
+            whisper of an idea — we&apos;d love to hear from you.
           </p>
 
           <form className="contact__form" id="contact-form" noValidate>

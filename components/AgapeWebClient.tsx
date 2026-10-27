@@ -243,14 +243,22 @@ export default function AgapeWebClient() {
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add('in');
+            e.target.classList.remove('pending');
             io.unobserve(e.target);
           }
         });
       },
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
-    document.querySelectorAll('.reveal-up').forEach((el) => io.observe(el));
+    // Automated browsers (site reviewers, link previews) take full-page captures
+    // without scrolling, so they'd only ever see hidden sections — skip for them.
+    const skipReveal =
+      navigator.webdriver || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.reveal-up').forEach((el) => {
+      if (skipReveal || el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('pending');
+      io.observe(el);
+    });
     cleanups.push(() => io.disconnect());
 
     // ── Word-flip width measurement (love ⇄ ἀγαπάω) ───────────────
@@ -310,17 +318,17 @@ export default function AgapeWebClient() {
     // ── Contact form ──────────────────────────────────────────────
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     if (form) {
+      // No backend on a static export — hand off to the visitor's mail client.
       const submitHandler = (e: Event) => {
         e.preventDefault();
-        const btn = form.querySelector('button') as HTMLButtonElement;
-        const original = btn.textContent;
-        btn.textContent = 'Sent ✓';
-        btn.disabled = true;
-        setTimeout(() => {
-          if (original) btn.textContent = original;
-          btn.disabled = false;
-          form.reset();
-        }, 2200);
+        const input = form.querySelector('input[type="email"]') as HTMLInputElement;
+        if (!input.checkValidity()) {
+          input.reportValidity();
+          return;
+        }
+        const subject = encodeURIComponent('Hello from agapelabs.co.uk');
+        const body = encodeURIComponent(`Hi Agape Labs,\n\n\n\nReply to: ${input.value}`);
+        window.location.href = `mailto:team@agapelabs.co.uk?subject=${subject}&body=${body}`;
       };
       form.addEventListener('submit', submitHandler);
       cleanups.push(() => form.removeEventListener('submit', submitHandler));
