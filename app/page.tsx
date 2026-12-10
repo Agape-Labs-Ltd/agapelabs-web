@@ -28,8 +28,14 @@ export default function Home() {
         <div className="hero__shader" aria-hidden="true">
           <canvas id="hero-shader"></canvas>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero__dove" src="/images/dove.png" alt="" aria-hidden="true" />
+        <div className="hero__flock" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__dove hero__dove--lead" src="/images/dove.png" alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__dove hero__dove--mid" src="/images/dove.png" alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__dove hero__dove--small" src="/images/dove.png" alt="" />
+        </div>
         <div className="hero__vignette" aria-hidden="true"></div>
 
         <div className="hero__inner">
