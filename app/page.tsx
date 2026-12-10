@@ -183,7 +183,7 @@ export default function Home() {
           <article className="app-card reveal-up">
             <div className="app-card__media app-card__media--photo" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/rhema.png" alt="" />
+              <img src="/images/rhema-banner.jpg" alt="" />
             </div>
             <div className="app-card__body">
               <span className="app-card__num">App 01 — Available now</span>
