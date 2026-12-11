@@ -8,16 +8,12 @@ export const metadata: Metadata = {
   keywords: ["Agape Labs", "Christian tech", "tech with purpose", "love through technology"],
   authors: [{ name: "Agape Labs Team" }],
   creator: "Agape Labs Ltd",
-  icons: {
-    icon: '/images/agape-labs-logo.svg',
-    apple: '/images/agape-labs-logo.svg',
-  },
   openGraph: {
     title: "Agape Labs — Tools for the Church, made with love",
     description: "A small studio building thoughtful, reverent technology for believers worldwide.",
     url: "https://agapelabs.co.uk",
     siteName: "Agape Labs",
-    images: [{ url: '/images/twitter-card.png', width: 1200, height: 630, alt: "Agape Labs" }],
+    images: [{ url: '/images/og-card.jpg', width: 1200, height: 630, alt: "Agape Labs: Spreading God's Love through Technology" }],
     locale: "en_GB",
     type: "website",
   },
@@ -25,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Agape Labs — Tools for the Church, made with love",
     description: "Spreading God's love through technology.",
-    images: ['/images/twitter-card.png'],
+    images: [{ url: '/images/og-card.jpg', alt: "Agape Labs: Spreading God's Love through Technology" }],
   },
 };
 

@@ -1444,3 +1444,43 @@ section { position: relative; }
   background: var(--hairline);
 }
 .divider-mark svg { width: 18px; height: 18px; opacity: 0.6; }
+
+/* ── MOBILE TYPE PASS ────────────────────────────────────────────
+   Phones: lift body copy to ≥15–16px, small labels to 12px with
+   calmer tracking, and ease the largest display sizes so headings
+   wrap less and breathe more. */
+@media (max-width: 780px) {
+  /* display + headings */
+  .hero__title       { font-size: clamp(40px, 12vw, 60px); line-height: 1.08; }
+  .section__title    { font-size: clamp(32px, 9.4vw, 38px); line-height: 1.12; }
+  .contact__title    { font-size: clamp(36px, 11vw, 44px); line-height: 1.08; }
+  .app-card__name    { font-size: 32px; line-height: 1.1; }
+  .principle__title  { font-size: 24px; line-height: 1.2; }
+  .belief__title     { font-size: 24px; line-height: 1.2; }
+
+  /* body copy */
+  .section__sub      { font-size: 17px; line-height: 1.6; }
+  .app-card__desc,
+  .principle__body,
+  .belief__body      { font-size: 16px; line-height: 1.65; }
+  .app-card__tag     { font-size: 15px; line-height: 1.5; }
+  .belief__verse     { font-size: 15px; line-height: 1.5; }
+  .contact__sub      { font-size: 16px; line-height: 1.6; }
+  .contact__alt      { font-size: 15px; }
+  .footer__verse     { font-size: 15px; line-height: 1.5; }
+  .app-card__features li { font-size: 14px; }
+
+  /* small caps labels: readable size, less tracking */
+  .eyebrow,
+  .section__label,
+  .app-card__num,
+  .belief__num,
+  .principle__num,
+  .pillar-num,
+  .coming-showcase__label { font-size: 12px; letter-spacing: 0.14em; }
+  .hero__meta,
+  .hero__meta .verse cite,
+  cite               { font-size: 12px; letter-spacing: 0.12em; }
+
+  .btn               { font-size: 15px; }
+}
